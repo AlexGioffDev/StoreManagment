@@ -17,7 +17,7 @@ class UserLogin(BaseModel):
 class UserResponse(BaseModel):
     id: int
     email: EmailStr
-    role: str
+    role: Role
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -41,6 +41,8 @@ class ProductResponse(BaseModel):
     available: bool
     quantity: int
     last_update: CustomDateTime
+
+    model_config = ConfigDict(from_attributes=True)
 
 
 class StockMovementCreate(BaseModel):

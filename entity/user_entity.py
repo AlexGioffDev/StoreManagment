@@ -16,4 +16,7 @@ class User(Base):
 
     hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
 
-    role: Mapped[Role] = mapped_column(Enum(Role, values_callable=lambda e: [m.value for m in e], native_enum=False), default=Role.VIEWER)
+    role: Mapped[Role] = mapped_column(
+        Enum(Role, values_callable=lambda e: [m.value for m in e], native_enum=False),
+        default=Role.VIEWER,
+    )

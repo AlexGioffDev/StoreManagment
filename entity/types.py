@@ -1,6 +1,7 @@
 from datetime import UTC, datetime
-from typing import Annotated
 from enum import StrEnum
+from typing import Annotated
+
 from pydantic import BeforeValidator, PlainSerializer
 
 DATE_FORMAT = "%d/%m/%Y %H:%M:%S"
@@ -17,6 +18,7 @@ CustomDateTime = Annotated[
     BeforeValidator(parse_date),
     PlainSerializer(lambda v: v.strptime(DATE_FORMAT), return_type=str),
 ]
+
 
 class MovementType(StrEnum):
     IN = "in"
