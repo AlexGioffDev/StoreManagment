@@ -1,9 +1,15 @@
 from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import select
 
-from config.security import create_access_token, hash_password, verify_password
+from config.security import (
+    DUMMY_HASH,
+    create_access_token,
+    hash_password,
+    verify_password,
+)
 from entity.schema import TokenResponse, UserLogin, UserRegister, UserResponse
 from entity.user_entity import User
+from entity.user_role import Role
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -24,7 +30,7 @@ def register(data: UserRegister, db: DbSession):
         )
 
     user = User(
-        email=email, hashed_password=hash_password(data.password), role="viewer"
+        email=email, hashed_password=hash_password(data.password), role=Role.VIEWER
     )
     db.add(user)
     db.commit()
@@ -39,7 +45,9 @@ def login(data: UserLogin, db: DbSession):
 
     user = db.scalar(select(User).where(User.email == email))
 
-    if user is None or not verify_password(data.password, user.hashed_password):
+    hashed = user.hashed_password if user else DUMMY_HASH
+    password_ok = verify_password(data.password, hashed)
+    if user is None or not password_ok:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Email or password not valid",
@@ -47,4 +55,4 @@ def login(data: UserLogin, db: DbSession):
 
     access_token = create_access_token(user.id)
 
-    return {"access_token": access_token, "token_type": "Bearer"}
+    return {"access_token": access_token, "token_type": "bearer"}

@@ -4,8 +4,10 @@ import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
+from starlette.status import HTTP_403_FORBIDDEN
 
 from entity.user_entity import User
+from entity.user_role import Role
 
 from .database import get_db
 from .security import decode_access_token
@@ -37,5 +39,16 @@ def get_current_user(
     return user
 
 
+
 DbSession = Annotated[Session, Depends(get_db)]
 CurrentUser = Annotated[User, Depends(get_current_user)]
+
+def require_roles(*allowed: Role):
+    def checker(current_user: CurrentUser):
+        if current_user.role not in allowed:
+            raise HTTPException(status_code=HTTP_403_FORBIDDEN, detail="You are not allowed to do this action")
+        return current_user
+
+    return checker
+
+

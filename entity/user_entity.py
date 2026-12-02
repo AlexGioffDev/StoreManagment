@@ -1,7 +1,8 @@
-from sqlalchemy import String
+from sqlalchemy import Enum, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from config.database import Base
+from entity.user_role import Role
 
 
 class User(Base):
@@ -15,4 +16,4 @@ class User(Base):
 
     hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
 
-    role: Mapped[str] = mapped_column(String(50), default="viewer", nullable=False)
+    role: Mapped[Role] = mapped_column(Enum(Role, values_callable=lambda e: [m.value for m in e], native_enum=False), default=Role.VIEWER)

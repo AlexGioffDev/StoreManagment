@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from config.database import Base, engine
+from entity import product_entity, stock_movement_entity, user_entity  # noqa: F401
 from routes.auth import router as auth_router
 from routes.users import router as users_router
 
@@ -22,4 +23,3 @@ def heatlh():
         "status": "online",
         "message": "Store Management API is running",
     }
-
