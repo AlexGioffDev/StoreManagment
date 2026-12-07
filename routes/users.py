@@ -20,19 +20,6 @@ def get_me(
 ):
     return current_user
 
-
-@router.get("/private")
-def private_route(
-    current_user: CurrentUser,
-):
-    return {
-        "message": "Accesso consentito",
-        "user_id": current_user.id,
-        "email": current_user.email,
-        "role": current_user.role,
-    }
-
-
 @router.patch(
     "/{user_id}/role",
     response_model=UserResponse,

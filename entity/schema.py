@@ -33,7 +33,8 @@ class UserRoleUpdate(BaseModel):
 
 class ProductCreate(BaseModel):
     name: str
-
+    
+    
 
 class ProductResponse(BaseModel):
     product_id: int
@@ -46,7 +47,6 @@ class ProductResponse(BaseModel):
 
 
 class StockMovementCreate(BaseModel):
-    product_id: int
     movement_type: MovementType
     quantity: int = Field(gt=0)
     
@@ -58,5 +58,24 @@ class StockMovementResponse(BaseModel):
     quantity: int
     quantity_after: int
     created_at: CustomDateTime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class MovementItem(BaseModel):
+    movement_type: MovementType
+    quantity: int
+    quantity_after: int
+    created_at: CustomDateTime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ProductDetailResponse(BaseModel):
+    product_id: int
+    name: str
+    quantity: int
+    available: bool
+    movements: list[MovementItem]
 
     model_config = ConfigDict(from_attributes=True)

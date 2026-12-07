@@ -16,7 +16,7 @@ def parse_date(value):
 CustomDateTime = Annotated[
     datetime,
     BeforeValidator(parse_date),
-    PlainSerializer(lambda v: v.strptime(DATE_FORMAT), return_type=str),
+    PlainSerializer(lambda v: v.strftime(DATE_FORMAT), return_type=str),
 ]
 
 
